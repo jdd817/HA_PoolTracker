@@ -1,0 +1,17 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Pool Chemistry",
+        "description": "Choose the entity that reports your pool water temperature.",
+        "data": { "temperature_entity": "Pool temperature entity" }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": { "data": { "temperature_entity": "Pool temperature entity" } }
+    },
+    "error": { "own_entity": "Choose the original sensor, not one created by Pool Chemistry." }
+  }
+}

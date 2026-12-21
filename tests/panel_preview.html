@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Pool panel preview (simulated data)</title>
+<style>body { margin:0; --primary-background-color:#f9f9f9; --card-background-color:#fff; --divider-color:#e0e0e0;
+  --primary-text-color:#191919; --secondary-text-color:#666; --primary-color:#03a9f4; --secondary-background-color:#e8f4fb;
+  --app-header-background-color:#03a9f4; }</style>
+<script src="../custom_components/pool_chemistry/frontend/panel.js"></script>
+<script>
+// Simulated data standing in for Home Assistant.
+const now = Date.now() / 1000, day = 86400;
+const weekly = (base, amp) => Array.from({ length: 16 }, (_, i) =>
+  [now - (15 - i) * 7 * day - 3600, Math.round((base + amp * Math.sin(i / 2)) * 10) / 10]);
+const make = (key, name, unit, target, history, measured = true) => ({
+  key, name, unit, target, history, measured, entity_id: "number." + key, min: 0, max: 1500,
+  value: history.at(-1)?.[1] ?? null, last_measured: history.at(-1)?.[0] ?? null });
+const series = [
+  make("free_chlorine", "Free chlorine", "ppm", [3, 7], weekly(5, 2.5)),
+  make("cya", "CYA", "ppm", [30, 50], weekly(42, 6)),
+  make("ph", "pH", null, [7.2, 7.8], weekly(7.6, 0.3)),
+  make("total_alkalinity", "Total alkalinity", "ppm", [60, 120], weekly(90, 20)),
+  make("calcium_hardness", "Calcium hardness", "ppm", [200, 400], weekly(320, 40)),
+  make("temperature", "Temperature", "°F", [70, 90], weekly(80, 8), false),
+  make("csi", "CSI", null, [-0.3, 0.3], weekly(-0.1, 0.25), false),
+];
+addEventListener("DOMContentLoaded", () => {
+  const panel = document.createElement("pool-chemistry-panel");
+  document.body.append(panel);
+  panel.hass = { states: {}, locale: { language: "en-US" }, themes: { darkMode: false },
+    config: { unit_system: { temperature: "°F" } },
+    callWS: async () => ({ series, source_entity: "sensor.simulated_water_temp" }),
+    callService: async () => {} };
+});
+</script>

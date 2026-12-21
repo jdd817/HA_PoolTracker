@@ -1,0 +1,14 @@
+{
+  "domain": "pool_chemistry",
+  "name": "Pool Chemistry",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": ["http", "frontend", "panel_custom", "websocket_api"],
+  "documentation": "https://github.com/jdd817/HA_PoolTracker",
+  "issue_tracker": "https://github.com/jdd817/HA_PoolTracker/issues",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}
