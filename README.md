@@ -4,10 +4,20 @@ Tracks pool readings, calculates CSI, and adds a **Pool** dashboard to the sideb
 
 ## Install
 
-1. Copy `custom_components/pool_chemistry` into your Home Assistant `config/custom_components/`.
-2. Restart Home Assistant.
-3. Settings > Devices & services > Add integration > **Pool Chemistry**, then pick your pool temperature entity.
-   To change it later, use **Configure** on the integration.
+### HACS
+
+1. In HACS, open the menu > **Custom repositories**.
+2. Add `https://github.com/jdd817/HA_PoolTracker` with type **Integration**.
+3. Download **Pool Chemistry** and restart Home Assistant.
+
+### Manual
+
+Copy `custom_components/pool_chemistry` into your Home Assistant `config/custom_components/` and restart.
+
+### Set up
+
+Settings > Devices & services > Add integration > **Pool Chemistry**, then pick your pool temperature entity.
+To change it later, use **Configure** on the integration.
 
 ## Entities
 

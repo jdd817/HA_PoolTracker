@@ -1,1 +1,4 @@
-{ "name": "Pool Chemistry", "render_readme": true }
+{
+  "name": "Pool Chemistry",
+  "homeassistant": "2025.1.0"
+}
